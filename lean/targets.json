@@ -24,6 +24,30 @@
           "value": "以球面环境坐标的显式公式从 Benenti 轨道重建 BKM 有限带隙解的所有分量，涵盖约化多项式允许的各种次数及根的重数，将坐标计算推广至已知 KdV 情形以外。"
         }
       },
+      "review": {
+        "boundary_cases": "The degree bound includes nonzero constants and repeated roots. The finite sum admits a zero quotient. Shared roots fall outside pointwise uniqueness, and the question supplies no prescribed extension through those points.",
+        "correspondence": {
+          "conclusion": "The coefficient matrix is nonsingular and its Cramer ratios reconstruct the full component vector and a quotient satisfying the source equation.",
+          "correspondence": "Clearing the denominators in the source sphere relation supplies the characteristic polynomial. Equating coefficients of the source reconstruction relation gives exactly the displayed matrix and right side, with zero-based finite indices in Lean.",
+          "definitions": "Page 38 gives the sphere coordinate identity. Sections 2.3 and 2.4 define the monic reconstruction polynomial with the companion sign and the quotient of bounded degree.",
+          "hypotheses": "The target assumes positive dimensions, strictly increasing real parameters and eigenvalues, sphere normalization, the polynomial coordinate identity, the degrees and monicity from the reconstruction, and coprimality. The general monic family includes the normalized BKM IV instance.",
+          "reviewer": "site-review-wqi9UwWfTDeoCRO39Op9rltkx0btmQ9Sl7NF_07QVtE",
+          "scope": "The statement covers the general pointwise reconstruction on its unique-solution domain. It retains the multiple-root and lower-degree cases. Problem 35 has no separately posed subquestion.",
+          "source_statement": "Problem 35 in Section 5.2, page 39 of arXiv version 2611.39065v1, asks for every component of the transformation as a function of standard ambient coordinates."
+        },
+        "dependencies": "The source inputs are Section 2.3, Section 2.4 Step 3 and the page 38 sphere relation. The frozen Lean file imports Mathlib for polynomials, finite sums and products, coprimality and determinants.",
+        "domains": "All polynomials and coefficients are real, gap and component counts are positive natural numbers, and the ambient vector lies on the corresponding unit sphere. The reduction and ambient polynomials are coprime.",
+        "evidence": {
+          "audit_sha256": "3d7f44dd999c4808e484282285c6bde4dddd8b28eb84eedb9ccdb7d067833c58",
+          "owner_pull_request": 1,
+          "proposal_sha256": "00381b94a2fc8c4b1d519c8e591ec7e8ceccd23ae9a13b6d4e825ec2821a9a7f"
+        },
+        "nonvacuity": "For one gap and one component, select sphere parameters zero and two, eigenvalue one, both sphere coordinates with square one half, reduction polynomial one and spectral polynomial equal to the cubic monomial.",
+        "preparer": "site-publication-6875456e64868066da23c48d48ed124a923dd46c",
+        "reviewer": "site-review-wqi9UwWfTDeoCRO39Op9rltkx0btmQ9Sl7NF_07QVtE",
+        "source_sha256": "1b8284ecf8bd26b6f0c77b38ff08240816724453b5456cfa41021e63c9595f01",
+        "target_digest": "39f61e2ae62fca18dd08064597fe618f1805fea798579283460b4d552f24e80f"
+      },
       "source": {
         "authors": [
           "Alexey V. Bolsinov",
@@ -36,7 +60,7 @@
         "revision": "6875456e64868066da23c48d48ed124a923dd46c",
         "sha256": "1b8284ecf8bd26b6f0c77b38ff08240816724453b5456cfa41021e63c9595f01"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "39f61e2ae62fca18dd08064597fe618f1805fea798579283460b4d552f24e80f"
     }
   }
