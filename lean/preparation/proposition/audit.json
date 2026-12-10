@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A nonzero constant reduction polynomial meets the natural degree bound. The frozen BKM IV sentence describes the normalized specialization with vanishing next-to-leading coefficient, which is contained in the general monic family.",
+      "clause": "real-parameters-and-spectral-polynomials",
+      "conclusion": "For arbitrary parameter data meeting the premises, the same deterministic formula constructs the original system components through its companion polynomial.",
+      "definitions": "The two positive dimensions count the gap variables and original components. The increasing tuple of eigenvalues represents the real simple spectrum of the reduced operator.",
+      "dependencies": "Section 2.3 and Section 2.4 Step 3 give the general monic spectral polynomial and the reconstruction. Section 5.2 at page 37 specifies the BKM IV normalization.",
+      "hypotheses": "The positive dimensions, strictly increasing tuples, nonzero reduction polynomial and monic spectral polynomial of the specified degree are explicit. The sphere constraint is also a premise.",
+      "nonvacuity": "For one gap and one component, take sphere parameters zero and two, the eigenvalue one, equal positive sphere coordinates of square one half, a constant reduction polynomial one, and the cubic monomial.",
+      "quantifiers": "For every pair of positive natural numbers, the target quantifies over real tuples and both real polynomials. All restrictions are antecedents of that universal proposition.",
+      "scope_and_credit": "Bolsinov, Konyaev and Matveev pose the ambient reconstruction in Problem 35. No assertion about complete integrability, existence of a trajectory, or change of flow is required to evaluate this algebraic map.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Clearing denominators gives an identity of polynomials, including evaluations at the real parameters. Zero ambient coordinates are permitted whenever the stated identity and simple eigenvalue hypothesis still hold.",
+      "clause": "ambient-polynomial-coordinate-identity",
+      "conclusion": "The eigenvalue product represents the characteristic polynomial of the reduced operator. Replacing it by the ambient expression eliminates the eigenvalues from every reconstructed component.",
+      "definitions": "The polynomial w sums each squared ambient coordinate times the product over all parameter indices except its own. Lean encodes the omitted factor with Finset.erase and embeds real coefficients with Polynomial.C.",
+      "dependencies": "The sphere identity and its residue form appear in Section 5.2 at page 38. The paper refers to Dullin and coauthors, reference 61, equations 15 and 16.",
+      "hypotheses": "Strict ordering records distinct parameters and distinct real eigenvalues. The equality to the eigenvalue product is assumed, as is the sum of squares equal to one.",
+      "nonvacuity": "With parameters zero and two and both squared coordinates equal to one half, the weighted products sum to the monic linear polynomial with root one.",
+      "quantifiers": "Every ordered real tuple of sphere parameters, ordered eigenvalue tuple and real unit sphere vector satisfying the polynomial identity is allowed.",
+      "scope_and_credit": "The spectral parametrization serves as the input to Problem 35. It does not add the distinct task of solving for the sphere potential or integrals from Problem 32.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "No requirement of simple roots is placed on the reduction polynomial. Constants and a zero quotient are included. Shared roots with the ambient characteristic polynomial are outside the domain of pointwise unique reconstruction.",
+      "clause": "reconstruction-domain-and-companion-convention",
+      "conclusion": "The constructed monic polynomial and the displayed bounded quotient obey the equation with the spectral polynomial on the right and the reduction-polynomial multiple subtracted on the left.",
+      "definitions": "In the companion convention each component is the negative of the associated coefficient of the monic reconstruction polynomial. The quotient is separately formed from the high-numbered determinant ratios.",
+      "dependencies": "Section 2.3 identifies the bounded quotient and the companion sign. Section 2.4 Step 3 gives the degree bound and describes multiple roots and missing degree, including the conditions at infinity.",
+      "hypotheses": "Coprimality gives divisibility control for the homogeneous coefficient equation. The uniqueness in the manuscript is the reconstruction condition and is witnessed by the determinant result, rather than assumed as a separate Lean premise.",
+      "nonvacuity": "The reduction polynomial one is coprime to every ambient characteristic polynomial, and the one-gap example supplies actual data satisfying the other premises.",
+      "quantifiers": "The implication applies at every admissible point where the reduction polynomial and the ambient characteristic polynomial are coprime.",
+      "scope_and_credit": "This is the algebraic evaluation of the rational reconstruction on its uniqueness domain. The paper does not ask for a prescribed continuation at singular points with shared roots.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a first-block column the strict index bound makes natural subtraction give the intended nonnegative exponent. For a second-block column its lower bound makes the ascending exponent nonnegative.",
+      "clause": "coefficient-system-with-dimension-and-signs",
+      "conclusion": "Row r is the equation at coefficient r of the bounded-degree polynomial identity. The matrix system and that identity are equivalent because every polynomial remaining after leading-term cancellation has degree below the matrix size.",
+      "definitions": "The first block multiplies the square of the ambient polynomial by descending monomials. The second block multiplies the reduction polynomial by ascending monomials with a minus sign. The right side subtracts the monic leading contribution.",
+      "dependencies": "Section 2.4 Step 3, page 15, gives the polynomial identity and its square coefficient system. The explicit matrix and its column order are the representation chosen for this target.",
+      "hypotheses": "The ambient polynomial has degree equal to the gap count and is monic by its equality to the eigenvalue product. Thus the highest terms of the spectral polynomial and the monic leading contribution cancel.",
+      "nonvacuity": "The one-gap one-component instance gives a three-dimensional coefficient system. The first block has one column and the second block has two columns, covering the constant and linear quotient coefficients.",
+      "quantifiers": "Both indices range over zero through one less than the sum of the component count and twice the gap count. The second block contains exactly twice the gap count columns.",
+      "scope_and_credit": "The square system has the same unknown coefficients as in the source. Its explicit coefficient layout is a formalization choice for answering the paper’s general reconstruction question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The determinant is tested for nonzero before its ratios are used as valid reconstruction formulas. Summation over twice the gap count includes the zero quotient and also permits every degree through twice the gap count minus one.",
+      "clause": "determinant-ratios-and-all-components",
+      "conclusion": "The target explicitly requires a nonzero determinant and the reconstruction identity for the Cramer pair. Invertibility gives uniqueness among all monic companion polynomials and bounded quotients, recovering the implicit definition in the source.",
+      "definitions": "The numerator uses the original matrix with one column replaced by the coefficient vector. The denominator is the original determinant. Real division and the zero-based indexing encode the displayed Cramer ratios.",
+      "dependencies": "Section 5.2 page 39 asks for the components, page 38 supplies the ambient relation, and Section 2.4 page 15 gives the coefficient system. Cramer inversion is the explicit answer form, independent of the KdV example.",
+      "hypotheses": "The coprimality premise makes the homogeneous system trivial. The square of the ambient polynomial would have to divide a quotient of smaller degree, forcing that quotient to vanish and then forcing the companion perturbation to vanish.",
+      "nonvacuity": "For the stated one-gap example, the companion polynomial is the variable plus two, and the quotient has constant term two and linear coefficient minus three. These satisfy the identity for the cubic monomial.",
+      "quantifiers": "Each Cramer ratio used to construct the components or quotient selects a column in the finite matrix. Each component of the original system is present with no component singled out.",
+      "scope_and_credit": "The paper credits the KdV case as known up to scale and an additive constant. Qiao’s examples concern related constructions. The specific determinant expression is the formulation in this import.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the degree drops, the quotient bound still forces the missing high-degree coefficient conditions. Multiple roots are handled by divisibility without invoking separate interpolation hypotheses.",
+      "clause": "uniform-scope-including-multiplicities",
+      "conclusion": "The same ambient determinant formula applies whenever the unique reconstruction is defined, including each root-multiplicity pattern covered by the paper’s general coefficient system.",
+      "definitions": "Lean uses a natural degree bound on a nonzero polynomial, so constants have degree zero. The target works with polynomial coprimality and does not require a choice of roots of the reduction polynomial.",
+      "dependencies": "Section 2.4 Step 3 at page 15 explicitly covers multiple roots of the reduction polynomial and additional conditions at infinity for degree below the component count.",
+      "hypotheses": "There is no lower bound on the degree of the reduction polynomial other than being nonzero as a polynomial. Nor is there a hypothesis that this polynomial splits over the reals or has simple roots.",
+      "nonvacuity": "The constant-polynomial example realizes the strict degree inequality. With one gap, two components and an ambient characteristic root one, the square of the variable is a permitted reduction polynomial with a repeated root.",
+      "quantifiers": "The universal statement includes all nonzero real reduction polynomials satisfying the degree bound and coprimality, independently of the number and multiplicities of their roots.",
+      "scope_and_credit": "The multiple-root and low-degree regimes belong to the same reconstruction problem. The source singles out the KdV answer as a known instance of this map.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "00381b94a2fc8c4b1d519c8e591ec7e8ceccd23ae9a13b6d4e825ec2821a9a7f",
+  "repository": "lean4human/L4H-20261210-214203-E2B1-BKMAmbientCoordinateReconstructionProblem35",
+  "reviewer_operation": "site-review-wqi9UwWfTDeoCRO39Op9rltkx0btmQ9Sl7NF_07QVtE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original two-line question on page 39 asks for the complete component vector, and the text on pages 12 through 15 specifies which polynomial equation and sign determine it. The page 38 relation turns the characteristic polynomial into the same ambient polynomial used in the frozen target. Its monicity cancels the leading term of the right side of the coefficient system. The two blocks of columns exhaust the coefficients of the companion perturbation and bounded quotient. On the coprime domain, a vanishing homogeneous combination forces a quotient divisible by the square of the characteristic polynomial despite the lower degree bound, so both parts vanish. Hence the two Lean conclusions suffice to identify the unique map and every component without any eigenvalue extraction. The monic spectral family includes the BKM IV normalization found in the manuscript, and the degree bounds retain all multiple-root and lower-degree cases. The following Korteweg–de Vries paragraph provides a known specialization. The neighboring numbered questions have independent conclusions.",
+  "source_digest": "1b8284ecf8bd26b6f0c77b38ff08240816724453b5456cfa41021e63c9595f01",
+  "target_id": "proposition"
+}

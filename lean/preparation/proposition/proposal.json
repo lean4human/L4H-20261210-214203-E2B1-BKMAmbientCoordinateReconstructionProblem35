@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $N,n\\ge 1$ be integers. Consider the Benenti system for the $N$-gap reduction of an $n$-component BKM system, in the region with real distinct eigenvalues $q_1<\\cdots<q_N$ of the operator $M$. Let $m\\in\\mathbb R[t]$ be nonzero with $\\deg m\\le n$, and let $c\\in\\mathbb R[t]$ be monic of degree $2N+n$. In the BKM IV normalization used in §5.2, the coefficient of $t^{2N+n-1}$ in $c$ is zero.",
+      "id": "real-parameters-and-spectral-polynomials",
+      "lean_fragment": "∀ (N n : ℕ) (a x : Fin (N + 1) → ℝ) (q : Fin N → ℝ)\n    (m c : Polynomial ℝ),\n  0 < N → 0 < n → StrictMono a → StrictMono q →\n  Finset.univ.sum (fun α : Fin (N + 1) => (x α) ^ 2) = 1 →\n  m ≠ 0 → m.natDegree ≤ n → c.Monic → c.natDegree = 2 * N + n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Choose real parameters $a_0<\\cdots<a_N$ (the roots of $f(t)=-4\\prod_{\\alpha=0}^N(t-a_\\alpha)$) and ambient Cartesian coordinates $X=(X_0,\\ldots,X_N)$ on the unit sphere, with $\\sum_{\\alpha=0}^N X_\\alpha^2=1$. The sphero-ellipsoidal coordinates are related to $X$ by the polynomial identity obtained by clearing denominators in the identity on p. 38,\n\n$$\\prod_{i=1}^N(t-q_i)=W_X(t):=\\sum_{\\alpha=0}^N X_\\alpha^2\\prod_{\\substack{0\\le\\beta\\le N\\\\\\beta\\ne\\alpha}}(t-a_\\beta).$$",
+      "id": "ambient-polynomial-coordinate-identity",
+      "lean_fragment": "  0 < N → 0 < n → StrictMono a → StrictMono q →\n  Finset.univ.sum (fun α : Fin (N + 1) => (x α) ^ 2) = 1 →\n  m ≠ 0 → m.natDegree ≤ n → c.Monic → c.natDegree = 2 * N + n →\n  let w : Polynomial ℝ :=\n    Finset.univ.sum (fun α : Fin (N + 1) =>\n      Polynomial.C ((x α) ^ 2) *\n        (Finset.univ.erase α).prod (fun β => Polynomial.X - Polynomial.C (a β)))\n  w = Finset.univ.prod (fun i : Fin N => Polynomial.X - Polynomial.C (q i)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Work on the domain of the reconstruction map from §2.3 and §2.4, where $m$ and $W_X$ are relatively prime. In the companion coordinates of §2.4, the reconstructed components are defined by the unique pair of polynomials\n\n$$\\rho(t)=t^n-\\sum_{j=0}^{n-1}u^{j+1}t^{n-1-j},\\qquad \\deg Q\\le 2N-1,$$\n\nsatisfying $\\rho(t)W_X(t)^2-m(t)Q(t)=c(t)$. The zero polynomial is allowed for $Q$.",
+      "id": "reconstruction-domain-and-companion-convention",
+      "lean_fragment": "  IsCoprime m w →\n  let A : Matrix (Fin (n + 2 * N)) (Fin (n + 2 * N)) ℝ :=\n    fun r j =>\n      if j.val < n then\n        ((Polynomial.X ^ (n - 1 - j.val)) * w ^ 2).coeff r.val\n      else\n        (-(m * Polynomial.X ^ (j.val - n))).coeff r.val\n  let b : Fin (n + 2 * N) → ℝ :=\n    fun r => (c - Polynomial.X ^ n * w ^ 2).coeff r.val\n  let d : ℕ → ℝ := fun k =>\n    Matrix.det (fun (r j : Fin (n + 2 * N)) => if j.val = k then b r else A r j) /\n      Matrix.det A\n  let u : Fin n → ℝ := fun j => -d j.val\n  let quotient : Polynomial ℝ :=\n    Finset.univ.sum (fun k : Fin (2 * N) =>\n      Polynomial.C (d (n + k.val)) * Polynomial.X ^ k.val)\n  Matrix.det A ≠ 0 ∧\n    (Polynomial.X ^ n -\n      Finset.univ.sum (fun j : Fin n =>\n        Polynomial.C (u j) * Polynomial.X ^ (n - 1 - j.val))) * w ^ 2 -\n      m * quotient = c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $D=n+2N$ and let $[t^r]P$ denote the coefficient of $t^r$ in a polynomial $P$. For rows and columns $0\\le r,j<D$, form the real matrix $A$ and vector $b$. Let $A^{(j)}$ denote $A$ with column $j$ replaced by $b$.\n\n$$A_{rj}=\\begin{cases}[t^r](t^{n-1-j}W_X^2),&0\\le j<n,\\\\{}[t^r](-m t^{j-n}),&n\\le j<D,\\end{cases}\\qquad b_r=[t^r](c-t^nW_X^2),$$",
+      "id": "coefficient-system-with-dimension-and-signs",
+      "lean_fragment": "  let A : Matrix (Fin (n + 2 * N)) (Fin (n + 2 * N)) ℝ :=\n    fun r j =>\n      if j.val < n then\n        ((Polynomial.X ^ (n - 1 - j.val)) * w ^ 2).coeff r.val\n      else\n        (-(m * Polynomial.X ^ (j.val - n))).coeff r.val\n  let b : Fin (n + 2 * N) → ℝ :=\n    fun r => (c - Polynomial.X ^ n * w ^ 2).coeff r.val",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$d_j=\\frac{\\det A^{(j)}}{\\det A},\\qquad u^{j+1}=-d_j\\quad(0\\le j<n),\\qquad Q(t)=\\sum_{k=0}^{2N-1}d_{n+k}t^k.$$\n\nProve that $\\det A\\ne 0$ and that these formulas satisfy the reconstruction identity\n\n$$(t^n-\\sum_{j=0}^{n-1}u^{j+1}t^{n-1-j})W_X(t)^2-m(t)Q(t)=c(t).$$",
+      "id": "determinant-ratios-and-all-components",
+      "lean_fragment": "  let d : ℕ → ℝ := fun k =>\n    Matrix.det (fun (r j : Fin (n + 2 * N)) => if j.val = k then b r else A r j) /\n      Matrix.det A\n  let u : Fin n → ℝ := fun j => -d j.val\n  let quotient : Polynomial ℝ :=\n    Finset.univ.sum (fun k : Fin (2 * N) =>\n      Polynomial.C (d (n + k.val)) * Polynomial.X ^ k.val)\n  Matrix.det A ≠ 0 ∧\n    (Polynomial.X ^ n -\n      Finset.univ.sum (fun j : Fin n =>\n        Polynomial.C (u j) * Polynomial.X ^ (n - 1 - j.val))) * w ^ 2 -\n      m * quotient = c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The formula is to hold for every choice of the parameters and coordinates satisfying the assumptions, including repeated roots of $m$ and $\\deg m<n$.",
+      "id": "uniform-scope-including-multiplicities",
+      "lean_fragment": "  m ≠ 0 → m.natDegree ≤ n → c.Monic → c.natDegree = 2 * N + n →",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6875456e64868066da23c48d48ed124a923dd46c",
+  "reading": {
+    "en": {
+      "contribution": "The formalization uses the sphere identity to form a polynomial from the ambient coordinates, then expresses the companion components and bounded quotient by determinants of a coefficient matrix. The claim requires that the matrix be invertible throughout the coprime domain and that the computed polynomials satisfy the reconstruction identity.",
+      "credit": "Alexey V. Bolsinov, Andrey Yu. Konyaev and Vladimir S. Matveev pose Problem 35 and give the reconstruction relation. They cite Dullin and coauthors for the sphere coordinate identity, report the known Korteweg–de Vries case, and cite Qiao for related constructions.",
+      "motivation": "An ambient-coordinate formula recovers every component of a BKM finite-gap solution from a Benenti trajectory on the sphere, without first extracting the sphero-ellipsoidal coordinates. The same computation handles the allowed lower degrees and root multiplicities of the reduction polynomial.",
+      "statement": "Find the transformation $u(q)$ for all $n$ components in the ambient Cartesian coordinates on the sphere (Problem 35). Establish the following explicit formula using the given real polynomials and the ambient coordinates alone.\n\nWrite $D=n+2N$ and let $[t^r]P$ denote the coefficient of $t^r$ in a polynomial $P$. For rows and columns $0\\le r,j<D$, form the real matrix $A$ and vector $b$. Let $A^{(j)}$ denote $A$ with column $j$ replaced by $b$.\n\n$$A_{rj}=\\begin{cases}[t^r](t^{n-1-j}W_X^2),&0\\le j<n,\\\\{}[t^r](-m t^{j-n}),&n\\le j<D,\\end{cases}\\qquad b_r=[t^r](c-t^nW_X^2),$$\n\n$$d_j=\\frac{\\det A^{(j)}}{\\det A},\\qquad u^{j+1}=-d_j\\quad(0\\le j<n),\\qquad Q(t)=\\sum_{k=0}^{2N-1}d_{n+k}t^k.$$\n\nProve that $\\det A\\ne 0$ and that these formulas satisfy the reconstruction identity\n\n$$(t^n-\\sum_{j=0}^{n-1}u^{j+1}t^{n-1-j})W_X(t)^2-m(t)Q(t)=c(t).$$\n\nThe formula is to hold for every choice of the parameters and coordinates satisfying the assumptions, including repeated roots of $m$ and $\\deg m<n$.",
+      "title": "Ambient-coordinate reconstruction of BKM finite-gap solutions (Problem 35)"
+    },
+    "zh": {
+      "contribution": "形式化先由球面坐标恒等式构造环境坐标多项式，再用系数矩阵的行列式写出各伴随坐标分量和次数有界的商多项式。命题要求矩阵在互素域内可逆，并要求算出的多项式满足重建恒等式。",
+      "credit": "亚历克谢·博尔西诺夫、安德烈·科尼亚耶夫和弗拉基米尔·马特维耶夫提出第 35 题并给出重建关系。他们引用达林等人给出的球面坐标恒等式，记述了已知的科特韦赫–德弗里斯情形，并引用了乔志军的相关构造。",
+      "motivation": "直接用球面环境坐标表达重建映射，可以从 Benenti 轨道求出 BKM 有限带隙解的所有分量，无需先求球椭球坐标。该公式也适用于约化多项式次数降低或出现重根的情形。",
+      "statement": "求第 35 题中的变换 $u(q)$，即将全部 $n$ 个分量表示为球面环境笛卡尔坐标的函数。建立下述只依赖所给实多项式和环境坐标的显式公式。\n\n记 $D=n+2N$，$[t^r]P$ 表示多项式 $P$ 的 $t^r$ 项系数。对行、列指标 $0\\le r,j<D$，构造实矩阵 $A$ 和向量 $b$。以 $A^{(j)}$ 表示将 $A$ 的第 $j$ 列替换为 $b$ 得到的矩阵。\n\n$$A_{rj}=\\begin{cases}[t^r](t^{n-1-j}W_X^2),&0\\le j<n,\\\\{}[t^r](-m t^{j-n}),&n\\le j<D,\\end{cases}\\qquad b_r=[t^r](c-t^nW_X^2),$$\n\n$$d_j=\\frac{\\det A^{(j)}}{\\det A},\\qquad u^{j+1}=-d_j\\quad(0\\le j<n),\\qquad Q(t)=\\sum_{k=0}^{2N-1}d_{n+k}t^k.$$\n\n证明 $\\det A\\ne 0$，并证明这些公式满足重建恒等式\n\n$$(t^n-\\sum_{j=0}^{n-1}u^{j+1}t^{n-1-j})W_X(t)^2-m(t)Q(t)=c(t).$$\n\n公式须对所有满足假设的参数和坐标成立，包括 $m$ 有重根及 $\\deg m<n$ 的情形。",
+      "title": "BKM 有限带隙解的环境坐标重建（第 35 题）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-214203-E2B1-BKMAmbientCoordinateReconstructionProblem35",
+  "review_scope": {
+    "boundary_cases": "The degree bound includes nonzero constants and repeated roots. The finite sum admits a zero quotient. Shared roots fall outside pointwise uniqueness, and the question supplies no prescribed extension through those points.",
+    "correspondence": {
+      "conclusion": "The coefficient matrix is nonsingular and its Cramer ratios reconstruct the full component vector and a quotient satisfying the source equation.",
+      "correspondence": "Clearing the denominators in the source sphere relation supplies the characteristic polynomial. Equating coefficients of the source reconstruction relation gives exactly the displayed matrix and right side, with zero-based finite indices in Lean.",
+      "definitions": "Page 38 gives the sphere coordinate identity. Sections 2.3 and 2.4 define the monic reconstruction polynomial with the companion sign and the quotient of bounded degree.",
+      "hypotheses": "The target assumes positive dimensions, strictly increasing real parameters and eigenvalues, sphere normalization, the polynomial coordinate identity, the degrees and monicity from the reconstruction, and coprimality. The general monic family includes the normalized BKM IV instance.",
+      "reviewer": "site-review-wqi9UwWfTDeoCRO39Op9rltkx0btmQ9Sl7NF_07QVtE",
+      "scope": "The statement covers the general pointwise reconstruction on its unique-solution domain. It retains the multiple-root and lower-degree cases. Problem 35 has no separately posed subquestion.",
+      "source_statement": "Problem 35 in Section 5.2, page 39 of arXiv version 2611.39065v1, asks for every component of the transformation as a function of standard ambient coordinates."
+    },
+    "dependencies": "The source inputs are Section 2.3, Section 2.4 Step 3 and the page 38 sphere relation. The frozen Lean file imports Mathlib for polynomials, finite sums and products, coprimality and determinants.",
+    "domains": "All polynomials and coefficients are real, gap and component counts are positive natural numbers, and the ambient vector lies on the corresponding unit sphere. The reduction and ambient polynomials are coprime.",
+    "nonvacuity": "For one gap and one component, select sphere parameters zero and two, eigenvalue one, both sphere coordinates with square one half, reduction polynomial one and spectral polynomial equal to the cubic monomial.",
+    "preparer": "site-publication-6875456e64868066da23c48d48ed124a923dd46c",
+    "reviewer": "site-review-wqi9UwWfTDeoCRO39Op9rltkx0btmQ9Sl7NF_07QVtE",
+    "source_sha256": "1b8284ecf8bd26b6f0c77b38ff08240816724453b5456cfa41021e63c9595f01",
+    "target_digest": "39f61e2ae62fca18dd08064597fe618f1805fea798579283460b4d552f24e80f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alexey V. Bolsinov",
+      "Andrey Yu. Konyaev",
+      "Vladimir S. Matveev"
+    ],
+    "locator": "§5.2, Problem 35, p. 39; sphero-ellipsoidal coordinate identity on p. 38; §2.3 and §2.4 Step 3, pp. 12–15",
+    "path": "README.md",
+    "prior_credit": "The source defines the general reconstruction map in §2.3 and §2.4 Step 3 and gives the sphere coordinate relation on p. 38, citing Dullin et al. [61], equations (15)–(16). The paragraph after Problem 35 records the known KdV case, proportional to the Neumann potential up to an additive constant, and points to the related work of Qiao [135, 136]. The determinant expression is an explicit answer obtained by combining the source coordinate relation and its coefficient system.",
+    "revision": "6875456e64868066da23c48d48ed124a923dd46c",
+    "sha256": "1b8284ecf8bd26b6f0c77b38ff08240816724453b5456cfa41021e63c9595f01"
+  },
+  "source_digest": "1b8284ecf8bd26b6f0c77b38ff08240816724453b5456cfa41021e63c9595f01",
+  "sources": {
+    "README.md": {
+      "sha256": "1b8284ecf8bd26b6f0c77b38ff08240816724453b5456cfa41021e63c9595f01"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ (N n : ℕ) (a x : Fin (N + 1) → ℝ) (q : Fin N → ℝ)\n    (m c : Polynomial ℝ),\n  0 < N → 0 < n → StrictMono a → StrictMono q →\n  Finset.univ.sum (fun α : Fin (N + 1) => (x α) ^ 2) = 1 →\n  m ≠ 0 → m.natDegree ≤ n → c.Monic → c.natDegree = 2 * N + n →\n  let w : Polynomial ℝ :=\n    Finset.univ.sum (fun α : Fin (N + 1) =>\n      Polynomial.C ((x α) ^ 2) *\n        (Finset.univ.erase α).prod (fun β => Polynomial.X - Polynomial.C (a β)))\n  w = Finset.univ.prod (fun i : Fin N => Polynomial.X - Polynomial.C (q i)) →\n  IsCoprime m w →\n  let A : Matrix (Fin (n + 2 * N)) (Fin (n + 2 * N)) ℝ :=\n    fun r j =>\n      if j.val < n then\n        ((Polynomial.X ^ (n - 1 - j.val)) * w ^ 2).coeff r.val\n      else\n        (-(m * Polynomial.X ^ (j.val - n))).coeff r.val\n  let b : Fin (n + 2 * N) → ℝ :=\n    fun r => (c - Polynomial.X ^ n * w ^ 2).coeff r.val\n  let d : ℕ → ℝ := fun k =>\n    Matrix.det (fun (r j : Fin (n + 2 * N)) => if j.val = k then b r else A r j) /\n      Matrix.det A\n  let u : Fin n → ℝ := fun j => -d j.val\n  let quotient : Polynomial ℝ :=\n    Finset.univ.sum (fun k : Fin (2 * N) =>\n      Polynomial.C (d (n + k.val)) * Polynomial.X ^ k.val)\n  Matrix.det A ≠ 0 ∧\n    (Polynomial.X ^ n -\n      Finset.univ.sum (fun j : Fin n =>\n        Polynomial.C (u j) * Polynomial.X ^ (n - 1 - j.val))) * w ^ 2 -\n      m * quotient = c\n)\n",
+    "state": "preparing",
+    "target_digest": "39f61e2ae62fca18dd08064597fe618f1805fea798579283460b4d552f24e80f"
+  },
+  "target_id": "proposition"
+}
