@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-214203-E2B1-BKMAmbientCoordinateReconstructionProblem35",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Find the transformation $u(q)$ for all $n$ components in the ambient Cartesian coordinates on the sphere (Problem 35). Establish the following explicit formula using the given real polynomials and the ambient coordinates alone.\n\nWrite $D=n+2N$ and let $[t^r]P$ denote the coefficient of $t^r$ in a polynomial $P$. For rows and columns $0\\le r,j<D$, form the real matrix $A$ and vector $b$. Let $A^{(j)}$ denote $A$ with column $j$ replaced by $b$.\n\n$$A_{rj}=\\begin{cases}[t^r](t^{n-1-j}W_X^2),&0\\le j<n,\\\\{}[t^r](-m t^{j-n}),&n\\le j<D,\\end{cases}\\qquad b_r=[t^r](c-t^nW_X^2),$$\n\n$$d_j=\\frac{\\det A^{(j)}}{\\det A},\\qquad u^{j+1}=-d_j\\quad(0\\le j<n),\\qquad Q(t)=\\sum_{k=0}^{2N-1}d_{n+k}t^k.$$\n\nProve that $\\det A\\ne 0$ and that these formulas satisfy the reconstruction identity\n\n$$(t^n-\\sum_{j=0}^{n-1}u^{j+1}t^{n-1-j})W_X(t)^2-m(t)Q(t)=c(t).$$\n\nThe formula is to hold for every choice of the parameters and coordinates satisfying the assumptions, including repeated roots of $m$ and $\\deg m<n$.",
+          "title": "Ambient-coordinate reconstruction of BKM finite-gap solutions (Problem 35)",
+          "value": "An explicit formula in ambient sphere coordinates reconstructs every component of the BKM finite-gap solution from a Benenti trajectory. It handles arbitrary admissible degrees and multiplicities of the reduction polynomial, extending the coordinate computation beyond the known KdV example."
+        },
+        "zh": {
+          "statement": "求第 35 题中的变换 $u(q)$，即将全部 $n$ 个分量表示为球面环境笛卡尔坐标的函数。建立下述只依赖所给实多项式和环境坐标的显式公式。\n\n记 $D=n+2N$，$[t^r]P$ 表示多项式 $P$ 的 $t^r$ 项系数。对行、列指标 $0\\le r,j<D$，构造实矩阵 $A$ 和向量 $b$。以 $A^{(j)}$ 表示将 $A$ 的第 $j$ 列替换为 $b$ 得到的矩阵。\n\n$$A_{rj}=\\begin{cases}[t^r](t^{n-1-j}W_X^2),&0\\le j<n,\\\\{}[t^r](-m t^{j-n}),&n\\le j<D,\\end{cases}\\qquad b_r=[t^r](c-t^nW_X^2),$$\n\n$$d_j=\\frac{\\det A^{(j)}}{\\det A},\\qquad u^{j+1}=-d_j\\quad(0\\le j<n),\\qquad Q(t)=\\sum_{k=0}^{2N-1}d_{n+k}t^k.$$\n\n证明 $\\det A\\ne 0$，并证明这些公式满足重建恒等式\n\n$$(t^n-\\sum_{j=0}^{n-1}u^{j+1}t^{n-1-j})W_X(t)^2-m(t)Q(t)=c(t).$$\n\n公式须对所有满足假设的参数和坐标成立，包括 $m$ 有重根及 $\\deg m<n$ 的情形。",
+          "title": "BKM 有限带隙解的环境坐标重建（第 35 题）",
+          "value": "以球面环境坐标的显式公式从 Benenti 轨道重建 BKM 有限带隙解的所有分量，涵盖约化多项式允许的各种次数及根的重数，将坐标计算推广至已知 KdV 情形以外。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Alexey V. Bolsinov",
+          "Andrey Yu. Konyaev",
+          "Vladimir S. Matveev"
+        ],
+        "locator": "§5.2, Problem 35, p. 39; sphero-ellipsoidal coordinate identity on p. 38; §2.3 and §2.4 Step 3, pp. 12–15",
+        "path": "README.md",
+        "prior_credit": "The source defines the general reconstruction map in §2.3 and §2.4 Step 3 and gives the sphere coordinate relation on p. 38, citing Dullin et al. [61], equations (15)–(16). The paragraph after Problem 35 records the known KdV case, proportional to the Neumann potential up to an additive constant, and points to the related work of Qiao [135, 136]. The determinant expression is an explicit answer obtained by combining the source coordinate relation and its coefficient system.",
+        "revision": "6875456e64868066da23c48d48ed124a923dd46c",
+        "sha256": "1b8284ecf8bd26b6f0c77b38ff08240816724453b5456cfa41021e63c9595f01"
+      },
+      "state": "preparing",
+      "target_digest": "39f61e2ae62fca18dd08064597fe618f1805fea798579283460b4d552f24e80f"
+    }
+  }
 }
